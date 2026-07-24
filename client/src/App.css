@@ -1,0 +1,72 @@
+.app {
+  max-width: 600px;
+  margin: 40px auto;
+  padding: 0 20px;
+  font-family: system-ui, sans-serif;
+}
+
+h1 {
+  font-size: 1.5rem;
+}
+
+.search-form {
+  display: flex;
+  gap: 8px;
+  margin: 20px 0;
+}
+
+.search-form input {
+  flex: 1;
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 1rem;
+}
+
+.search-form button {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 6px;
+  background: #2F80ED;
+  color: white;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.search-form button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.error {
+  color: #d32f2f;
+}
+
+.result {
+  margin-top: 20px;
+  padding: 16px;
+  border: 1px solid #eee;
+  border-radius: 8px;
+}
+
+.note {
+  font-size: 0.85rem;
+  color: #888;
+}
+
+.dashboard {
+  margin-top: 30px;
+  padding: 16px;
+  border: 1px solid #eee;
+  border-radius: 8px;
+}
+
+.dashboard-summary {
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.dashboard-note {
+  color: #888;
+  font-size: 0.9rem;
+}
