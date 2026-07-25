@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer } from "recharts";
 import AccuracyDashboard from "./AccuracyDashboard";
+import ReasoningModal from "./ReasoningModal";
 import "./App.css";
 
 const API_BASE = import.meta.env.VITE_API_BASE || "http://localhost:5000/api";
@@ -10,6 +11,7 @@ function App() {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
+  const [showReasoning, setShowReasoning] = useState(false);
 
   async function handleSearch(e) {
     e.preventDefault();
@@ -21,6 +23,7 @@ function App() {
       if (!res.ok) throw new Error("Request failed");
       const json = await res.json();
       setData(json);
+      setShowReasoning(false);
     } catch (err) {
       setError("Couldn't fetch that ticker. Is the server running?");
     } finally {
@@ -51,18 +54,34 @@ function App() {
           <p>
             Prediction: <strong>{data.prediction}</strong> (confidence:{" "}
             {Math.round(data.confidence * 100)}%)
+            {data.reasoning && (
+              <button
+                type="button"
+                className="why-button"
+                onClick={() => setShowReasoning(true)}
+              >
+                Why?
+              </button>
+            )}
           </p>
           {data.note && <p className="note">{data.note}</p>}
 
           <ResponsiveContainer width="100%" height={250}>
             <LineChart data={data.history}>
-              <XAxis dataKey="day" />
+              <XAxis dataKey="date" />
               <YAxis domain={["auto", "auto"]} />
               <Tooltip />
               <Line type="monotone" dataKey="price" stroke="#2F80ED" strokeWidth={2} dot={false} />
             </LineChart>
           </ResponsiveContainer>
         </div>
+      )}
+
+      {showReasoning && (
+        <ReasoningModal
+          reasoning={data.reasoning}
+          onClose={() => setShowReasoning(false)}
+        />
       )}
 
       <AccuracyDashboard />

@@ -27,8 +27,8 @@ def predict(ticker):
     result = train_and_predict(df)
 
     history = [
-        {"day": i + 1, "price": round(price, 2)}
-        for i, price in enumerate(df["close"].tail(10).tolist())
+        {"date": date.strftime("%Y-%m-%d"), "price": round(price, 2)}
+        for date, price in zip(df["date"].tail(10), df["close"].tail(10))
     ]
 
     return jsonify({
@@ -37,6 +37,7 @@ def predict(ticker):
         "confidence": result["confidence"],
         "trainAccuracy": result["train_accuracy"],
         "history": history,
+        "reasoning": result["reasoning"],
         "note": f"prediction from a real trained model — price data source: {source}",
     })
 

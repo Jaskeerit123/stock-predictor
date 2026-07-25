@@ -3,3 +3,5 @@ node_modules/
 dist/
 build/
 .claude/settings.local.json
+__pycache__/
+*.pyc
