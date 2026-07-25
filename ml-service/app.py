@@ -1,3 +1,5 @@
+import os
+
 from flask import Flask, jsonify
 from data_source import generate_price_history, generate_price_history_with_source
 from model import train_and_predict
@@ -40,4 +42,5 @@ def predict(ticker):
 
 
 if __name__ == "__main__":
-    app.run(port=5001, debug=True)
+    port = int(os.environ.get("PORT", 5001))
+    app.run(host="0.0.0.0", port=port, debug=False)
